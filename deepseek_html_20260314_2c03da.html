@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papilio · all butterfly categories</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f7f3e9 0%, #f0e9da 100%);
+      color: #2d3e2c;
+      line-height: 1.5;
+    }
+
+    .wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+    }
+
+    /* header & navigation */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      border-bottom: 2px dashed #b7ad88;
+      padding-bottom: 1rem;
+    }
+
+    .title-section h1 {
+      font-size: 3rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #2b5635;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .title-section h1 i {
+      color: #c49a6c;
+      font-size: 2.8rem;
+    }
+
+    .title-section p {
+      font-size: 1.15rem;
+      color: #5e6e5a;
+      margin-top: 0.2rem;
+      font-style: italic;
+    }
+
+    .taxonomic-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.4rem;
+      background: #e3dac9;
+      padding: 0.9rem 1.8rem;
+      border-radius: 60px;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 240, 0.8), 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .taxonomic-nav a {
+      text-decoration: none;
+      color: #2f4d3a;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .taxonomic-nav a i {
+      font-size: 0.9rem;
+      color: #a77b50;
+    }
+
+    .taxonomic-nav a:hover {
+      background: #5f7b60;
+      color: #fefcf2;
+    }
+
+    .taxonomic-nav a:hover i {
+      color: #ffe1b3;
+    }
+
+    /* filter / introduction */
+    .filter-note {
+      background: rgba(243, 237, 220, 0.7);
+      backdrop-filter: blur(2px);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      margin-bottom: 2.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem 2rem;
+      box-shadow: 0 5px 12px rgba(157, 131, 93, 0.1);
+    }
+
+    .filter-note span:first-child {
+      font-weight: 600;
+      color: #6e4f2e;
+    }
+
+    .family-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+    }
+
+    .family-chip {
+      background: white;
+      padding: 0.2rem 1rem 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      color: #2d3e2c;
+      border: 1px solid #b7a16e;
+      transition: 0.2s;
+    }
+
+    .family-chip i {
+      color: #aa7d4c;
+      margin-right: 6px;
+    }
+
+    .family-chip:hover {
+      background: #b7a87e;
+      color: white;
+      border-color: #5e4a30;
+    }
+
+    .family-chip:hover i {
+      color: white;
+    }
+
+    /* main cards grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem 1.8rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: rgba(255, 252, 242, 0.9);
+      backdrop-filter: blur(4px);
+      border-radius: 40px 40px 30px 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(84, 67, 41, 0.3), inset 0 0 0 1px rgba(251, 241, 215, 0.8);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 40px -15px #4d5a44;
+    }
+
+    .card-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center 20%;
+      background-repeat: no-repeat;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0.8rem;
+    }
+
+    .card-img::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(10deg, rgba(30, 40, 20, 0.3) 0%, rgba(0, 0, 0, 0) 50%);
+      pointer-events: none;
+    }
+
+    .family-badge {
+      background: #f6efda;
+      color: #2d442d;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      z-index: 2;
+      border: 1px solid #efe1c6;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(2px);
+    }
+
+    .family-badge i {
+      margin-right: 6px;
+      color: #b87743;
+    }
+
+    .card-content {
+      padding: 1.5rem 1.4rem 1.6rem;
+      flex: 1;
+    }
+
+    .card-content h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #37523b;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-content h2 i {
+      font-size: 1.5rem;
+      color: #ad7a55;
+    }
+
+    .scientific {
+      font-style: italic;
+      color: #6f7957;
+      font-size: 1rem;
+      margin-bottom: 0.9rem;
+      border-left: 3px solid #dbb68c;
+      padding-left: 0.8rem;
+    }
+
+    .traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .traits span {
+      background: #e7e0cb;
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #3d4f3a;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .description {
+      color: #3e4c3b;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-details {
+      background: transparent;
+      border: 1.5px solid #91a886;
+      color: #3e613b;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: default;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: 0.15s;
+    }
+
+    .btn-details i {
+      color: #b58d62;
+    }
+
+    .btn-details:hover {
+      background: #e7ebd4;
+      border-color: #6c8863;
+    }
+
+    /* extra banner – all families overview */
+    .all-families-section {
+      background: #dad3bd;
+      border-radius: 80px 20px 80px 20px;
+      padding: 2.5rem 2.2rem;
+      margin: 3rem 0 1rem;
+      box-shadow: inset 0 1px 15px #fffbe6, 0 20px 30px -15px #6b5f48;
+    }
+
+    .all-families-section h3 {
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: #273f28;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.8rem;
+    }
+
+    .family-grid-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+      justify-content: space-between;
+    }
+
+    .family-mini-item {
+      background: #f8f1e2;
+      border-radius: 60px;
+      padding: 0.7rem 1.5rem 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      box-shadow: 0 6px 0 #897f64;
+      border: 1px solid #fff3d1;
+    }
+
+    .family-mini-item i {
+      color: #996633;
+      font-size: 1.4rem;
+    }
+
+    /* footer */
+    .footer-note {
+      text-align: center;
+      margin-top: 5rem;
+      color: #6d765b;
+      border-top: 1px dashed #bbaf8b;
+      padding-top: 2rem;
+      font-size: 1rem;
+    }
+
+    .footer-note i {
+      color: #bb7a4a;
+    }
+
+    /* responsive touches */
+    @media (max-width: 650px) {
+      .wrapper { padding: 1rem; }
+      .title-section h1 { font-size: 2.3rem; }
+      .taxonomic-nav { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <!-- header with all families quick access -->
+  <div class="header">
+    <div class="title-section">
+      <h1>
+        <i class="fas fa-butterfly"></i> 
+        all butterflies
+      </h1>
+      <p>every family · every category · endless wings</p>
+    </div>
+    <nav class="taxonomic-nav">
+      <a href="#"><i class="fas fa-pagelines"></i> Hesperiidae</a>
+      <a href="#"><i class="fas fa-leaf"></i> Lycaenidae</a>
+      <a href="#"><i class="fas fa-feather"></i> Nymphalidae</a>
+      <a href="#"><i class="fas fa-crown"></i> Papilionidae</a>
+      <a href="#"><i class="fas fa-star"></i> Pieridae</a>
+      <a href="#"><i class="fas fa-moon"></i> Riodinidae</a>
+    </nav>
+  </div>
+
+  <!-- quick chip filter (all families) -->
+  <div class="filter-note">
+    <span><i class="fas fa-tags"></i> 6 families · 30+ categories</span>
+    <div class="family-chips">
+      <span class="family-chip"><i class="fas fa-bolt"></i> skippers</span>
+      <span class="family-chip"><i class="fas fa-gem"></i> blues & coppers</span>
+      <span class="family-chip"><i class="fas fa-paint-brush"></i> brush‑foots</span>
+      <span class="family-chip"><i class="fas fa-feather-alt"></i> swallowtails</span>
+      <span class="family-chip"><i class="fas fa-sun"></i> whites & yellows</span>
+      <span class="family-chip"><i class="fas fa-fire"></i> metalmarks</span>
+    </div>
+  </div>
+
+  <!-- main card grid – covers ALL butterfly categories (6 families + major subgroups) -->
+  <div class="categories-grid">
+    <!-- 1. Hesperiidae – skippers -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1591825729266-9bc675e86c6f?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-bolt"></i> HESPERIIDAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-futbol"></i> Skippers</h2>
+        <div class="scientific">Hesperiidae · 350+ genera</div>
+        <div class="traits"><span><i class="fas fa-clock"></i> fast flyers</span><span><i class="fas fa-hook"></i> hooked antennae</span></div>
+        <p class="description">Grass skippers, spread-wing skippers, and giant skippers. Often mistaken for moths. Over 3500 species worldwide.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> explore skippers</div>
+      </div>
+    </div>
+
+    <!-- 2. Lycaenidae – gossamer wings (blues, coppers, hairstreaks) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1618666184382-f0b7f38b1cf7?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-gem"></i> LYCAENIDAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-water"></i> Gossamer-wings</h2>
+        <div class="scientific">Lycaenidae · blues, coppers, hairstreaks</div>
+        <div class="traits"><span><i class="fas fa-rainbow"></i> iridescent</span><span><i class="fas fa-arrows-alt"></i> small</span></div>
+        <p class="description">Metallic blues, coppers, and hairstreaks with delicate tails. Many have mutually beneficial relations with ants.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> discover blues</div>
+      </div>
+    </div>
+
+    <!-- 3. Nymphalidae – brush‑footed (the largest family) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1533471783357-7c1f139bd4d0?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-paint-brush"></i> NYMPHALIDAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-pagelines"></i> Brush‑foots</h2>
+        <div class="scientific">Nymphalidae · admirals, fritillaries, monarchs</div>
+        <div class="traits"><span><i class="fas fa-shoe-prints"></i> reduced forelegs</span><span><i class="fas fa-globe"></i> cosmopolitan</span></div>
+        <p class="description">Tortoiseshells, peacocks, monarchs, morphos, and satyrs. The most diverse family – 6000+ species.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> meet nymphalids</div>
+      </div>
+    </div>
+
+    <!-- 4. Papilionidae – swallowtails (birdwings, kite swallowtails) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1604336764846-1d4fe3e6b1b3?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-crown"></i> PAPILIONIDAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-feather-alt"></i> Swallowtails</h2>
+        <div class="scientific">Papilionidae · birdwings, Apollos, kite swallowtails</div>
+        <div class="traits"><span><i class="fas fa-tail"></i> tailed wings</span><span><i class="fas fa-bug"></i> large size</span></div>
+        <p class="description">Among the largest butterflies. Birdwings (Queen Alexandra’s) and dazzling apollos. about 600 species.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> view swallowtails</div>
+      </div>
+    </div>
+
+    <!-- 5. Pieridae – whites, sulphurs, yellows -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1623882775715-39e764eb61e3?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-sun"></i> PIERIDAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-star"></i> Whites & Yellows</h2>
+        <div class="scientific">Pieridae · pierines, Coliadinae, Dismorphiinae</div>
+        <div class="traits"><span><i class="fas fa-seedling"></i> cabbage whites</span><span><i class="fas fa-cloud-sun"></i> sulphurs</span></div>
+        <p class="description">Typically white, yellow or orange. Often seen in meadows. Includes the familiar cabbage white and orange tip.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> see pierids</div>
+      </div>
+    </div>
+
+    <!-- 6. Riodinidae – metalmarks (often linked to lycaenids) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1595009260614-21825e7ad3b7?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-fire"></i> RIODINIDAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-gem"></i> Metalmarks</h2>
+        <div class="scientific">Riodinidae · judies, punchinellos</div>
+        <div class="traits"><span><i class="fas fa-sparkles"></i> metallic spots</span><span><i class="fas fa-tropical"></i> neotropics</span></div>
+        <p class="description">Often with metallic wing markings. Around 1500 species, mostly in Central and South America.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> discover metalmarks</div>
+      </div>
+    </div>
+
+    <!-- 7. Nymphalidae subcategory: Satyrinae (browns & ringlets) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1508175800961-28b0c6f82a37?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-leaf"></i> SATYRINAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-eye"></i> Satyrs & ringlets</h2>
+        <div class="scientific">Nymphalidae · Satyrinae</div>
+        <div class="traits"><span><i class="fas fa-circle"></i> eyespots</span><span><i class="fas fa-tree"></i> woodland</span></div>
+        <p class="description">Browns, graylings, ringlets – eyespots on wings to distract predators. Over 2000 species.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> satyrinae</div>
+      </div>
+    </div>
+
+    <!-- 8. Papilionidae subcategory: Troidini (birdwings / toxic) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-feather"></i> TROIDINI</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-dragon"></i> Birdwings</h2>
+        <div class="scientific">Papilionidae · Troidini (Pharmacophagus)</div>
+        <div class="traits"><span><i class="fas fa-skull"></i> toxic</span><span><i class="fas fa-wing"></i> giant</span></div>
+        <p class="description">Birdwings (Ornithoptera) are the largest butterflies; caterpillars feed on pipevines.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> troidini</div>
+      </div>
+    </div>
+
+    <!-- 9. Lycaenidae subcategory: Theclinae (hairstreaks) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1620763452101-6b64f1e5679a?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-gem"></i> THECLINAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-pencil-alt"></i> Hairstreaks</h2>
+        <div class="scientific">Lycaenidae · Theclinae</div>
+        <div class="traits"><span><i class="fas fa-tail"></i> fine tails</span><span><i class="fas fa-shield"></i> ant associates</span></div>
+        <p class="description">Often with delicate hair-like tails on hindwings and iridescent patches. include the 'green hairstreaks'.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> hairstreaks</div>
+      </div>
+    </div>
+
+    <!-- 10. Pieridae subcategory: Coliadinae (sulphurs) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-sun"></i> COLIADINAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-butterfly"></i> Sulphurs & Yellows</h2>
+        <div class="scientific">Coliadinae · cloudless, dogface, brimstone</div>
+        <div class="traits"><span><i class="fas fa-lemon"></i> yellow/orange</span><span><i class="fas fa-mud"></i> puddle</span></div>
+        <p class="description">Bright lemon, orange pigments. Males often puddle in mud for minerals.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> sulphurs</div>
+      </div>
+    </div>
+
+    <!-- 11. Hesperiidae subcategory: Heteropterinae (skipperlings) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1620348408697-4a642e6d192f?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-bolt"></i> HETEROPTERINAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-dragonfly"></i> Skipperlings</h2>
+        <div class="scientific">Hesperiidae · Heteropterinae</div>
+        <div class="traits"><span><i class="fas fa-campground"></i> grassland</span><span><i class="fas fa-pagelines"></i> small</span></div>
+        <p class="description">Small, understated skippers, often overlooked but diverse in montane meadows.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> skipperlings</div>
+      </div>
+    </div>
+
+    <!-- 12. Riodinidae subcategory: Euselasiinae (large metalmarks) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1595009260614-21825e7ad3b7?w=400&auto=format&fit=crop');">
+        <span class="family-badge"><i class="fas fa-fire"></i> EUSELASIINAE</span>
+      </div>
+      <div class="card-content">
+        <h2><i class="fas fa-star-of-life"></i> Euselasia & friends</h2>
+        <div class="scientific">Riodinidae · Euselasiinae</div>
+        <div class="traits"><span><i class="fas fa-palette"></i> cryptic</span><span><i class="fas fa-splotches"></i> metal spots</span></div>
+        <p class="description">Mainly Neotropical metalmarks, often with eyespots and metallic scaling on wings.</p>
+        <div class="btn-details"><i class="fas fa-eye"></i> euselasiinae</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- overview block – all butterfly families in one glance -->
+  <div class="all-families-section">
+    <h3><i class="fas fa-dove"></i> all butterfly categories · a complete collection</h3>
+    <div class="family-grid-mini">
+      <div class="family-mini-item"><i class="fas fa-bolt"></i> Hesperiidae</div>
+      <div class="family-mini-item"><i class="fas fa-gem"></i> Lycaenidae</div>
+      <div class="family-mini-item"><i class="fas fa-paint-brush"></i> Nymphalidae</div>
+      <div class="family-mini-item"><i class="fas fa-feather-alt"></i> Papilionidae</div>
+      <div class="family-mini-item"><i class="fas fa-sun"></i> Pieridae</div>
+      <div class="family-mini-item"><i class="fas fa-fire"></i> Riodinidae</div>
+      <div class="family-mini-item"><i class="fas fa-tree"></i> Satyrinae</div>
+      <div class="family-mini-item"><i class="fas fa-pencil-alt"></i> Theclinae</div>
+      <div class="family-mini-item"><i class="fas fa-crown"></i> Papilioninae</div>
+      <div class="family-mini-item"><i class="fas fa-star"></i> Coliadinae</div>
+    </div>
+    <p style="margin-top: 2rem; color: #3b583b; font-size: 1.2rem; text-align: center; opacity: 0.8;"><i>... every family, every subtype — from skippers to swallowtails, from metalmarks to morphos ...</i></p>
+  </div>
+
+  <!-- footer -->
+  <div class="footer-note">
+    <i class="fas fa-butterfly"></i> Papilio mundi · celebrating all butterfly categories <i class="fas fa-butterfly"></i> <br>
+    six families · thousands of species · endless beauty
+  </div>
+</div>
+<!-- decorative hint: all images from unsplash (representative only) -->
+</body>
+</html>
